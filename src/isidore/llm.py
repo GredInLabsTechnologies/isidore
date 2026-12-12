@@ -13,6 +13,13 @@ Environment:
   ISIDORE_MODEL     required for --execute; the model id as your endpoint names it
   ISIDORE_API_KEY   optional (Bearer token), needed by most hosted APIs
   ISIDORE_TIMEOUT_S optional, default 300
+
+Native Claude API (ISIDORE_PROVIDER=anthropic, official `anthropic` SDK, optional dependency):
+  ISIDORE_ANTHROPIC_KEY_FILE  0600 file holding the key (or ANTHROPIC_API_KEY)
+  ISIDORE_ANTHROPIC_WORKSPACE wrkspc_ id, required for an organization-scoped key
+  ISIDORE_BUDGET_USD          required: hard cap, enforced per call against a ledger
+                              (~/.config/isidore/anthropic-spend.json)
+  ISIDORE_MODEL               optional, default claude-opus-5-5
 """
 from __future__ import annotations
 
@@ -109,9 +116,88 @@ def generate_via_cli(prompt: str, *, model: str, timeout_s: int = DEFAULT_TIMEOU
     return text
 
 
+ANTHROPIC_PROVIDER = "anthropic"
+ANTHROPIC_DEFAULT_MODEL = "claude-opus-5-5"
+ANTHROPIC_MAX_TOKENS = 16_000
+# USD per million tokens: input, output, cache read, cache write (5 min). Opus 5.5 list prices.
+ANTHROPIC_PRICES = {"claude-opus-5-5": (4.0, 20.0, 0.20, 5.0)}
+DEFAULT_LEDGER = "~/.config/isidore/anthropic-spend.json"
+
+
+def anthropic_client():
+    """The official SDK client. The key comes from ISIDORE_ANTHROPIC_KEY_FILE (a 0600 file, so it never
+    sits in the environment of every child process) or ANTHROPIC_API_KEY; an organization-scoped key
+    also needs ISIDORE_ANTHROPIC_WORKSPACE (the Console's wrkspc_ id)."""
+    import anthropic
+    from pathlib import Path
+
+    key = None
+    key_file = os.environ.get("ISIDORE_ANTHROPIC_KEY_FILE")
+    if key_file:
+        key = Path(key_file).expanduser().read_text(encoding="utf-8").strip()
+    headers = {}
+    workspace = os.environ.get("ISIDORE_ANTHROPIC_WORKSPACE", "").strip()
+    if workspace:
+        headers["anthropic-workspace-id"] = workspace
+    return anthropic.Anthropic(api_key=key, default_headers=headers or None,
+                               timeout=float(os.environ.get("ISIDORE_TIMEOUT_S", DEFAULT_TIMEOUT_S)))
+
+
+def _cost(model: str, usage) -> float:
+    pin, pout, pread, pwrite = ANTHROPIC_PRICES[model]
+    g = lambda name: getattr(usage, name, 0) or 0  # noqa: E731
+    return (g("input_tokens") * pin + g("output_tokens") * pout + g("cache_read_input_tokens") * pread
+            + g("cache_creation_input_tokens") * pwrite) / 1_000_000
+
+
+def generate_via_anthropic(prompt: str, *, model: str = ANTHROPIC_DEFAULT_MODEL, client=None,
+                           ledger=None, budget_usd: float | None = None) -> str:
+    """One page through the Claude API, with a hard spending cap.
+
+    Fail-closed like the rest of this module: one model, no server-side fallback to another one, a
+    refused or truncated answer raises instead of becoming a page. Every call's measured cost is added
+    to a ledger, and a call is not started unless its worst case still fits the budget.
+    """
+    from pathlib import Path
+
+    if model not in ANTHROPIC_PRICES:
+        raise GenerationError(f"no price known for {model!r}: the budget could not be enforced")
+    ledger = Path(ledger or DEFAULT_LEDGER).expanduser()
+    budget = budget_usd if budget_usd is not None else float(os.environ.get("ISIDORE_BUDGET_USD", "0"))
+    if budget <= 0:
+        raise GenerationError("ISIDORE_BUDGET_USD is not set: a paid provider needs a spending cap")
+    spent = json.loads(ledger.read_text(encoding="utf-8"))["usd"] if ledger.exists() else 0.0
+    pin, pout, _, pwrite = ANTHROPIC_PRICES[model]
+    # Worst case: every prompt character a token written to cache, the whole output budget used.
+    worst = (len(prompt) * max(pin, pwrite) + ANTHROPIC_MAX_TOKENS * pout) / 1_000_000
+    if spent + worst > budget:
+        raise GenerationError(f"budget: ${spent:.2f} spent of ${budget:.2f}; this page could cost "
+                              f"up to ${worst:.2f}, so it was not started")
+    client = client or anthropic_client()
+    try:
+        with client.beta.messages.stream(model=model, max_tokens=ANTHROPIC_MAX_TOKENS,
+                                         messages=[{"role": "user", "content": prompt}]) as stream:
+            msg = stream.get_final_message()
+    except Exception as exc:  # the SDK's errors: network, auth, rate limit
+        raise GenerationError(f"anthropic: {type(exc).__name__}: {str(exc)[:300]}") from exc
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text(json.dumps({"usd": spent + _cost(model, msg.usage)}), encoding="utf-8")
+    if msg.stop_reason == "refusal":
+        raise GenerationError("anthropic refused this page; nothing was written")
+    if msg.stop_reason == "max_tokens":
+        raise GenerationError(f"anthropic: page truncated at {ANTHROPIC_MAX_TOKENS} tokens; nothing was written")
+    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
+    if not text:
+        raise GenerationError("anthropic returned no text")
+    return text
+
+
 def default_generator():
     """Build the env-configured generator. Fails closed if no model is set."""
     model = os.environ.get("ISIDORE_MODEL", "")
+    if os.environ.get("ISIDORE_PROVIDER", "").strip().lower() == ANTHROPIC_PROVIDER:
+        chosen = model or ANTHROPIC_DEFAULT_MODEL
+        return lambda prompt: generate_via_anthropic(prompt, model=chosen)
     if os.environ.get("ISIDORE_PROVIDER", "").strip().lower() == CLI_PROVIDER:
         if not model:
             raise GenerationError(
