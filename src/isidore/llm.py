@@ -19,7 +19,8 @@ Native Claude API (ISIDORE_PROVIDER=anthropic, official `anthropic` SDK, optiona
   ISIDORE_ANTHROPIC_WORKSPACE wrkspc_ id, required for an organization-scoped key
   ISIDORE_BUDGET_USD          required: hard cap, enforced per call against a ledger
                               (~/.config/isidore/anthropic-spend.json)
-  ISIDORE_MODEL               optional, default claude-opus-5-5
+  ISIDORE_MODEL               optional, default claude-opus-5-5 (priced: opus-5-5, sonnet-5-5)
+  ISIDORE_EFFORT              optional: low | medium | high | xhigh | max
 """
 from __future__ import annotations
 
@@ -120,7 +121,9 @@ ANTHROPIC_PROVIDER = "anthropic"
 ANTHROPIC_DEFAULT_MODEL = "claude-opus-5-5"
 ANTHROPIC_MAX_TOKENS = 16_000
 # USD per million tokens: input, output, cache read, cache write (5 min). Opus 5.5 list prices.
-ANTHROPIC_PRICES = {"claude-opus-5-5": (4.0, 20.0, 0.20, 5.0)}
+ANTHROPIC_PRICES = {"claude-opus-5-5": (4.0, 20.0, 0.20, 5.0),
+                    "claude-sonnet-5-5": (2.0, 10.0, 0.10, 2.50)}
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
 DEFAULT_LEDGER = "~/.config/isidore/anthropic-spend.json"
 
 
@@ -150,8 +153,8 @@ def _cost(model: str, usage) -> float:
             + g("cache_creation_input_tokens") * pwrite) / 1_000_000
 
 
-def generate_via_anthropic(prompt: str, *, model: str = ANTHROPIC_DEFAULT_MODEL, client=None,
-                           ledger=None, budget_usd: float | None = None) -> str:
+def generate_via_anthropic(prompt: str, *, model: str = ANTHROPIC_DEFAULT_MODEL, effort: str | None = None,
+                           client=None, ledger=None, budget_usd: float | None = None) -> str:
     """One page through the Claude API, with a hard spending cap.
 
     Fail-closed like the rest of this module: one model, no server-side fallback to another one, a
@@ -160,6 +163,8 @@ def generate_via_anthropic(prompt: str, *, model: str = ANTHROPIC_DEFAULT_MODEL,
     """
     from pathlib import Path
 
+    if effort is not None and effort not in EFFORTS:
+        raise GenerationError(f"ISIDORE_EFFORT must be one of {', '.join(EFFORTS)}, not {effort!r}")
     if model not in ANTHROPIC_PRICES:
         raise GenerationError(f"no price known for {model!r}: the budget could not be enforced")
     ledger = Path(ledger or DEFAULT_LEDGER).expanduser()
@@ -174,9 +179,10 @@ def generate_via_anthropic(prompt: str, *, model: str = ANTHROPIC_DEFAULT_MODEL,
         raise GenerationError(f"budget: ${spent:.2f} spent of ${budget:.2f}; this page could cost "
                               f"up to ${worst:.2f}, so it was not started")
     client = client or anthropic_client()
+    extra = {"output_config": {"effort": effort}} if effort else {}
     try:
         with client.beta.messages.stream(model=model, max_tokens=ANTHROPIC_MAX_TOKENS,
-                                         messages=[{"role": "user", "content": prompt}]) as stream:
+                                         messages=[{"role": "user", "content": prompt}], **extra) as stream:
             msg = stream.get_final_message()
     except Exception as exc:  # the SDK's errors: network, auth, rate limit
         raise GenerationError(f"anthropic: {type(exc).__name__}: {str(exc)[:300]}") from exc
@@ -197,7 +203,8 @@ def default_generator():
     model = os.environ.get("ISIDORE_MODEL", "")
     if os.environ.get("ISIDORE_PROVIDER", "").strip().lower() == ANTHROPIC_PROVIDER:
         chosen = model or ANTHROPIC_DEFAULT_MODEL
-        return lambda prompt: generate_via_anthropic(prompt, model=chosen)
+        effort = os.environ.get("ISIDORE_EFFORT", "").strip().lower() or None
+        return lambda prompt: generate_via_anthropic(prompt, model=chosen, effort=effort)
     if os.environ.get("ISIDORE_PROVIDER", "").strip().lower() == CLI_PROVIDER:
         if not model:
             raise GenerationError(

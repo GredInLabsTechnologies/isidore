@@ -103,7 +103,7 @@ def test_default_generator_dispatches_to_anthropic(monkeypatch, tmp_path):
     seen = {}
     monkeypatch.setattr(llm, "generate_via_anthropic", lambda prompt, **kw: seen.update(kw) or "ok")
     assert llm.default_generator()("x") == "ok"
-    assert seen["model"] == "claude-opus-5-5"
+    assert seen == {"model": "claude-opus-5-5", "effort": None}
 
 
 def test_the_source_gate_sees_where_the_anthropic_provider_sends_code(monkeypatch):
@@ -113,3 +113,22 @@ def test_the_source_gate_sees_where_the_anthropic_provider_sends_code(monkeypatc
     monkeypatch.setenv("ISIDORE_PROVIDER", "anthropic")
     monkeypatch.delenv("ISIDORE_BASE_URL", raising=False)
     assert source_destination() == (DEST_TRUSTED, "api.anthropic.com")
+
+
+def test_sonnet_at_medium_effort_is_priced_and_configured(tmp_path, monkeypatch):
+    """Operator's choice 2026-12-12: Sonnet 5.5 at medium effort. Its own prices drive the cap
+    ($2 / $10 per MTok, $0.10 cache read, $2.50 cache write)."""
+    ledger = tmp_path / "spend.json"
+    client = FakeClient(message(inp=100_000, out=50_000, cache_read=1_000_000, cache_write=100_000))
+    llm.generate_via_anthropic("p", model="claude-sonnet-5-5", effort="medium", client=client,
+                               ledger=ledger, budget_usd=20.0)
+    assert client.calls[0]["model"] == "claude-sonnet-5-5"
+    assert client.calls[0]["output_config"] == {"effort": "medium"}
+    assert json.loads(ledger.read_text())["usd"] == pytest.approx(0.2 + 0.5 + 0.1 + 0.25)
+    monkeypatch.setenv("ISIDORE_PROVIDER", "anthropic")
+    monkeypatch.setenv("ISIDORE_MODEL", "claude-sonnet-5-5")
+    monkeypatch.setenv("ISIDORE_EFFORT", "medium")
+    seen = {}
+    monkeypatch.setattr(llm, "generate_via_anthropic", lambda prompt, **kw: seen.update(kw) or "ok")
+    llm.default_generator()("x")
+    assert seen == {"model": "claude-sonnet-5-5", "effort": "medium"}
