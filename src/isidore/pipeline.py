@@ -175,8 +175,11 @@ def source_destination() -> tuple[str, str]:
     lives — the same place a stray `export` puts it.
     """
     from urllib.parse import urlsplit
-    from .llm import CLI_PROVIDER, DEFAULT_BASE_URL
+    from .llm import ANTHROPIC_PROVIDER, CLI_PROVIDER, DEFAULT_BASE_URL
 
+    if os.environ.get("ISIDORE_PROVIDER", "").strip().lower() == ANTHROPIC_PROVIDER:
+        # The native provider ignores ISIDORE_BASE_URL: the source goes to the Claude API.
+        return DEST_TRUSTED, "api.anthropic.com"
     if os.environ.get("ISIDORE_PROVIDER", "").strip().lower() == CLI_PROVIDER:
         # The caller's own Claude session. No third party, no free tier, and the subscription it
         # spends is the one the operator is already accountable for.

@@ -104,3 +104,12 @@ def test_default_generator_dispatches_to_anthropic(monkeypatch, tmp_path):
     monkeypatch.setattr(llm, "generate_via_anthropic", lambda prompt, **kw: seen.update(kw) or "ok")
     assert llm.default_generator()("x") == "ok"
     assert seen["model"] == "claude-opus-5-5"
+
+
+def test_the_source_gate_sees_where_the_anthropic_provider_sends_code(monkeypatch):
+    """The gate read ISIDORE_BASE_URL only: with ISIDORE_PROVIDER=anthropic it still saw the default
+    localhost and would have reported 'nothing leaves this machine' while the source went to the API."""
+    from isidore.pipeline import DEST_TRUSTED, source_destination
+    monkeypatch.setenv("ISIDORE_PROVIDER", "anthropic")
+    monkeypatch.delenv("ISIDORE_BASE_URL", raising=False)
+    assert source_destination() == (DEST_TRUSTED, "api.anthropic.com")
