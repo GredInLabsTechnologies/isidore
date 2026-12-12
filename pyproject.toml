@@ -21,6 +21,10 @@ classifiers = [
   "Topic :: Software Development :: Documentation",
 ]
 
+[project.optional-dependencies]
+# ISIDORE_PROVIDER=anthropic: the official Claude API SDK. The core stays zero-dependency.
+anthropic = ["anthropic>=2.20,<3"]
+
 [project.scripts]
 isidore = "isidore.cli:main"
 
