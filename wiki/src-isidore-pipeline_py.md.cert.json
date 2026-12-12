@@ -14,7 +14,7 @@
     {
       "detail": "assert_may_send_source(what)",
       "ehash": "e21f9153ca2b",
-      "evidence": "src/isidore/pipeline.py:197",
+      "evidence": "src/isidore/pipeline.py:200",
       "id": "c-6902494e",
       "oracle": "ast",
       "predicate": "signature:assert_may_send_source;what",
@@ -34,7 +34,7 @@
     {
       "detail": "no predicate (existence-anchored only)",
       "ehash": "3ef98f684774",
-      "evidence": "src/isidore/pipeline.py:211",
+      "evidence": "src/isidore/pipeline.py:214",
       "id": "c-bab550d7",
       "oracle": "none",
       "predicate": "",
@@ -44,7 +44,7 @@
     {
       "detail": "no predicate (existence-anchored only)",
       "ehash": "d7dc08c97b00",
-      "evidence": "src/isidore/pipeline.py:221",
+      "evidence": "src/isidore/pipeline.py:224",
       "id": "c-0a32d518",
       "oracle": "none",
       "predicate": "",
@@ -54,7 +54,7 @@
     {
       "detail": "MAX_CERT_VIOLATIONS == 500",
       "ehash": "69ed233bf956",
-      "evidence": "src/isidore/pipeline.py:268",
+      "evidence": "src/isidore/pipeline.py:271",
       "id": "c-423b7283",
       "oracle": "ast",
       "predicate": "value:MAX_CERT_VIOLATIONS;500",
@@ -64,7 +64,7 @@
     {
       "detail": "src/isidore/pipeline.py defines degenerate_certificate",
       "ehash": "91c2ea334a3a",
-      "evidence": "src/isidore/pipeline.py:272",
+      "evidence": "src/isidore/pipeline.py:275",
       "id": "c-23b1a2ee",
       "oracle": "graph",
       "predicate": "defines:src/isidore/pipeline.py;degenerate_certificate",
@@ -74,7 +74,7 @@
     {
       "detail": "ISIDORE_BASE_URL read in src/isidore/llm.py",
       "ehash": "3a82377a0973",
-      "evidence": "src/isidore/pipeline.py:185",
+      "evidence": "src/isidore/pipeline.py:188",
       "id": "c-7c68a00e",
       "oracle": "grep",
       "predicate": "env:ISIDORE_BASE_URL",
@@ -84,7 +84,7 @@
     {
       "detail": "MAX_CERT_VIOLATIONS == 500",
       "ehash": "36adfd434097",
-      "evidence": "src/isidore/pipeline.py:267",
+      "evidence": "src/isidore/pipeline.py:270",
       "id": "c-fa851cb2",
       "oracle": "ast",
       "predicate": "value:MAX_CERT_VIOLATIONS;500",
@@ -104,7 +104,7 @@
     {
       "detail": "no predicate (existence-anchored only)",
       "ehash": "3484bb756226",
-      "evidence": "src/isidore/pipeline.py:L237",
+      "evidence": "src/isidore/pipeline.py:240",
       "id": "c-84950963",
       "oracle": "none",
       "predicate": "",
@@ -114,7 +114,7 @@
     {
       "detail": "module_dep_edges(nodes, links, module_depth)",
       "ehash": "834ea10fb349",
-      "evidence": "src/isidore/pipeline.py:L248",
+      "evidence": "src/isidore/pipeline.py:251",
       "id": "c-80ebdd70",
       "oracle": "ast",
       "predicate": "signature:module_dep_edges;nodes;links;module_depth",
@@ -124,7 +124,7 @@
     {
       "detail": "MAX_CERT_VIOLATIONS == 500",
       "ehash": "36adfd434097",
-      "evidence": "src/isidore/pipeline.py:L267",
+      "evidence": "src/isidore/pipeline.py:270",
       "id": "c-310c6c7a",
       "oracle": "ast",
       "predicate": "value:MAX_CERT_VIOLATIONS;500",
@@ -134,15 +134,55 @@
     {
       "detail": "MAX_CERT_MARKS == 500",
       "ehash": "69ed233bf956",
-      "evidence": "src/isidore/pipeline.py:L268",
+      "evidence": "src/isidore/pipeline.py:271",
       "id": "c-be6d0ad8",
       "oracle": "ast",
       "predicate": "value:MAX_CERT_MARKS;500",
       "statement": "MAX_CERT_MARKS caps certificate marks at 500",
       "verdict": "TRUE"
+    },
+    {
+      "detail": "no predicate (existence-anchored only)",
+      "ehash": "9f5739b5ae85",
+      "evidence": "src/isidore/pipeline.py:182",
+      "id": "c-94ae49f8",
+      "oracle": "none",
+      "predicate": "",
+      "statement": "source_destination classifies the native Anthropic provider as trusted, sending to api.anthropic.com",
+      "verdict": "UNDECIDABLE"
+    },
+    {
+      "detail": "ISIDORE_PROVIDER read in src/isidore/llm.py",
+      "ehash": "cf2fe6250f78",
+      "evidence": "src/isidore/pipeline.py:180",
+      "id": "c-5139576e",
+      "oracle": "grep",
+      "predicate": "env:ISIDORE_PROVIDER",
+      "statement": "source_destination reads the ISIDORE_PROVIDER environment variable",
+      "verdict": "TRUE"
+    },
+    {
+      "detail": "no predicate (existence-anchored only)",
+      "ehash": "9c08404ebf65",
+      "evidence": "src/isidore/pipeline.py:162",
+      "id": "c-1aa834a5",
+      "oracle": "none",
+      "predicate": "",
+      "statement": "TRUSTED_HOSTS contains api.anthropic.com",
+      "verdict": "UNDECIDABLE"
+    },
+    {
+      "detail": "no predicate (existence-anchored only)",
+      "ehash": "3ef98f684774",
+      "evidence": "src/isidore/pipeline.py:214",
+      "id": "c-8fc04cea",
+      "oracle": "none",
+      "predicate": "",
+      "statement": "assert_may_send_source raises GenerationError for an undeclared destination",
+      "verdict": "UNDECIDABLE"
     }
   ],
-  "graph_commit": "25e46585ff277fe8131d8f77e7c61ee993b21869",
+  "graph_commit": "d1e824eabb0edbbb9ed63cbf794b1b4ec5f229b9",
   "marks": [
     {
       "disposition": "",
@@ -154,12 +194,12 @@
     }
   ],
   "mass": {
-    "gray": 57,
-    "green": 11,
-    "yellow": 1
+    "gray": 50,
+    "green": 12,
+    "yellow": 3
   },
   "page": "src-isidore-pipeline_py.md",
-  "prose_sha256": "39c942d89939942817a007b93f6133bd7c3ed36886d916e12ce919b22621ba37",
+  "prose_sha256": "dc4ee9e6f4e276ba57c44dcf39c30048bdf398b13c5980a264ea64cc29365758",
   "version": "pcp-1",
   "violations": []
 }

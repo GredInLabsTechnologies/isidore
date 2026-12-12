@@ -1,6 +1,6 @@
 # Wiki (isidore)
 
-Compiled from the repository structure graph at commit `c30c908e37f3f8416b3f00858c4456a42248ecc3`.
+Compiled from the repository structure graph at commit `d1e824eabb0edbbb9ed63cbf794b1b4ec5f229b9`.
 Pages are generated from exact structural facts; cited `path:line` references are
 mechanically lint-checked against the repository.
 
@@ -33,12 +33,12 @@ Side observations harvested during compilation live in [findings.toon](findings.
 | src/isidore/connect.py | 1 | 9 | [src-isidore-connect_py.md](src-isidore-connect_py.md) |
 | src/isidore/handoff.py | 1 | 9 | [src-isidore-handoff_py.md](src-isidore-handoff_py.md) |
 | src/isidore/home.py | 1 | 9 | [src-isidore-home_py.md](src-isidore-home_py.md) |
+| src/isidore/llm.py | 1 | 9 | [src-isidore-llm_py.md](src-isidore-llm_py.md) |
 | src/isidore/recertify.py | 1 | 9 | [src-isidore-recertify_py.md](src-isidore-recertify_py.md) |
 | src/isidore/changeset.py | 1 | 8 | [src-isidore-changeset_py.md](src-isidore-changeset_py.md) |
 | src/isidore/detectors.py | 1 | 7 | [src-isidore-detectors_py.md](src-isidore-detectors_py.md) |
 | src/isidore/export.py | 1 | 6 | [src-isidore-export_py.md](src-isidore-export_py.md) |
 | src/isidore/journal.py | 1 | 6 | [src-isidore-journal_py.md](src-isidore-journal_py.md) |
-| src/isidore/llm.py | 1 | 6 | [src-isidore-llm_py.md](src-isidore-llm_py.md) |
 | src/isidore/plain.py | 1 | 6 | [src-isidore-plain_py.md](src-isidore-plain_py.md) |
 | src/isidore/impact.py | 1 | 5 | [src-isidore-impact_py.md](src-isidore-impact_py.md) |
 | src/isidore/toon.py | 1 | 5 | [src-isidore-toon_py.md](src-isidore-toon_py.md) |

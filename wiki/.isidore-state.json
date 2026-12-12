@@ -1,5 +1,5 @@
 {
-  "commit": "c30c908e37f3f8416b3f00858c4456a42248ecc3",
+  "commit": "d1e824eabb0edbbb9ed63cbf794b1b4ec5f229b9",
   "deps": [
     [
       "src/isidore/__init__.py",
@@ -929,6 +929,21 @@
     [
       "tests/test_langspec_oracle.py",
       "src/isidore/verify.py",
+      1
+    ],
+    [
+      "tests/test_llm_anthropic.py",
+      "src/isidore/__init__.py",
+      1
+    ],
+    [
+      "tests/test_llm_anthropic.py",
+      "src/isidore/llm.py",
+      1
+    ],
+    [
+      "tests/test_llm_anthropic.py",
+      "src/isidore/pipeline.py",
       1
     ],
     [
@@ -1927,6 +1942,31 @@
       "generated_pages": [
         "src-isidore-graph_py.md"
       ],
+      "planned": 30,
+      "quarantined": 0,
+      "retries": 0,
+      "skipped": 0
+    },
+    {
+      "calls_saved": 28,
+      "commit": "d1e824eabb0e",
+      "dirty": 2,
+      "generated": 2,
+      "generated_pages": [
+        "src-isidore-llm_py.md",
+        "src-isidore-pipeline_py.md"
+      ],
+      "planned": 30,
+      "quarantined": 1,
+      "retries": 1,
+      "skipped": 0
+    },
+    {
+      "calls_saved": 1,
+      "commit": "d1e824eabb0e",
+      "dirty": 0,
+      "generated": 0,
+      "generated_pages": [],
       "planned": 30,
       "quarantined": 0,
       "retries": 0,
@@ -4285,36 +4325,29 @@
     },
     "src-isidore-llm_py.md": {
       "citations": {
-        "src/isidore/llm.py:1": "095b51720531:bce6ec0b46d2"
+        "src/isidore/llm.py:1": "095b51720531:bce6ec0b46d2",
+        "src/isidore/llm.py:120": "093e9f2883fa:928308f2c372",
+        "src/isidore/llm.py:124": "e512ff24b07d:4e21e711a2d7",
+        "src/isidore/llm.py:127": "c2ac4050b0a4:70b8a4da905a",
+        "src/isidore/llm.py:130": "6a5f54bae5ee:cd49c9e4aec9",
+        "src/isidore/llm.py:134": "55e537bd0b1b:eee2f4718725",
+        "src/isidore/llm.py:138": "769b21b25aea:bca259ddcf2b",
+        "src/isidore/llm.py:142": "5839333e6e05:c6becd54ff4c",
+        "src/isidore/llm.py:153": "b91751d9df47:5ff20baff59e",
+        "src/isidore/llm.py:17": "17625acf07be:d22dd7529bea"
       },
       "claims": [
         {
           "ehash": "e8fa6e2b3295",
-          "evidence": "src/isidore/llm.py:L94",
+          "evidence": "src/isidore/llm.py:102",
           "id": "c-80f4427b",
           "predicate": "",
           "statement": "generate_via_cli passes prompt on STDIN not argv",
           "verdict": "UNDECIDABLE"
         },
         {
-          "ehash": "3ce326620cc5",
-          "evidence": "src/isidore/llm.py:L115",
-          "id": "c-8a8016d0",
-          "predicate": "env:ISIDORE_PROVIDER",
-          "statement": "default_generator reads ISIDORE_PROVIDER to choose path",
-          "verdict": "TRUE"
-        },
-        {
-          "ehash": "afffd9520523",
-          "evidence": "src/isidore/llm.py:L114",
-          "id": "c-54b584c1",
-          "predicate": "env:ISIDORE_MODEL",
-          "statement": "default_generator reads ISIDORE_MODEL",
-          "verdict": "TRUE"
-        },
-        {
           "ehash": "9dc7382f57c6",
-          "evidence": "src/isidore/llm.py:L26",
+          "evidence": "src/isidore/llm.py:34",
           "id": "c-23604b90",
           "predicate": "value:DEFAULT_BASE_URL;http://localhost:11434/v1",
           "statement": "DEFAULT_BASE_URL is http://localhost:11434/v1",
@@ -4322,22 +4355,62 @@
         },
         {
           "ehash": "90da158facd0",
-          "evidence": "src/isidore/llm.py:L87",
+          "evidence": "src/isidore/llm.py:95",
           "id": "c-22bc1925",
           "predicate": "calls:generate_via_cli;which",
           "statement": "generate_via_cli uses shutil.which to resolve CLI on Windows",
           "verdict": "TRUE"
+        },
+        {
+          "ehash": "eee2f4718725",
+          "evidence": "src/isidore/llm.py:134",
+          "id": "c-8ba197be",
+          "predicate": "",
+          "statement": "anthropic_client imports the optional anthropic SDK lazily inside the function",
+          "verdict": "UNDECIDABLE"
+        },
+        {
+          "ehash": "f66e7512e39d",
+          "evidence": "src/isidore/llm.py:121",
+          "id": "c-465a6289",
+          "predicate": "value:ANTHROPIC_DEFAULT_MODEL;claude-opus-5-5",
+          "statement": "The default Anthropic model is claude-opus-5-5",
+          "verdict": "TRUE"
+        },
+        {
+          "ehash": "3622f30250da",
+          "evidence": "src/isidore/llm.py:122",
+          "id": "c-d872d3da",
+          "predicate": "value:ANTHROPIC_MAX_TOKENS;16000",
+          "statement": "Anthropic max tokens is 16000",
+          "verdict": "TRUE"
+        },
+        {
+          "ehash": "bca259ddcf2b",
+          "evidence": "src/isidore/llm.py:138",
+          "id": "c-3a22d9f1",
+          "predicate": "env:ISIDORE_ANTHROPIC_KEY_FILE",
+          "statement": "The Anthropic client reads the key file path from ISIDORE_ANTHROPIC_KEY_FILE",
+          "verdict": "TRUE"
+        },
+        {
+          "ehash": "c6becd54ff4c",
+          "evidence": "src/isidore/llm.py:142",
+          "id": "c-b34646ac",
+          "predicate": "env:ISIDORE_ANTHROPIC_WORKSPACE",
+          "statement": "The workspace id is read from ISIDORE_ANTHROPIC_WORKSPACE",
+          "verdict": "TRUE"
         }
       ],
-      "compiled_at": "2026-09-29T10:35:06Z",
-      "context_hash": "bc7a192a501a7afd113c1ed6cd5fc5a088c6f97225e6019438de85b5989507fa",
+      "compiled_at": "2026-12-12T17:39:10Z",
+      "context_hash": "bac80c8ffc66a8d97364b51543225f0c850805f3820b05962154db08c1176094",
       "facts": {
         "deps_in": [
           "src/isidore/cli.py",
           "src/isidore/handoff.py",
-          "src/isidore/knowledge.py",
           "tests/test_handoff.py",
           "tests/test_incremental.py",
+          "tests/test_llm_anthropic.py",
           "tests/test_pipeline.py",
           "tests/test_source_disclosure_gate.py",
           "tests/test_units.py"
@@ -4345,26 +4418,27 @@
         "deps_out": [],
         "docs": {},
         "excerpts": {
-          "src/isidore/llm.py::GenerationError": "789af0c7763422ed",
-          "src/isidore/llm.py::build_request()": "98ec2046334975c8",
-          "src/isidore/llm.py::default_generator()": "1e7c75d52e157b87",
+          "src/isidore/llm.py::GenerationError": "40e8ebb53aabedd3",
+          "src/isidore/llm.py::anthropic_client()": "35957624b4e9b541",
+          "src/isidore/llm.py::build_request()": "8b983c10b6d029e6",
           "src/isidore/llm.py::generate()": "16f1e140f6a3d064",
           "src/isidore/llm.py::generate_via_cli()": "fe102aaa2d759162",
-          "src/isidore/llm.py::llm.py": "19f5400352d45df2"
+          "src/isidore/llm.py::llm.py": "5757de07667fc961"
         },
         "files": 1,
         "kind": "module",
         "name": "src/isidore/llm.py",
-        "symbols": 6,
+        "symbols": 9,
         "tested_by": [
           "tests/test_handoff.py",
           "tests/test_incremental.py",
+          "tests/test_llm_anthropic.py",
           "tests/test_pipeline.py",
           "tests/test_source_disclosure_gate.py",
           "tests/test_units.py"
         ]
       },
-      "facts_fp": "72f988231bcb03646e16e29e2835cea81342363a8d1318f5d4c8f83855ac74e6",
+      "facts_fp": "71613580b57d01fb914a8e9acb79a60f7d2bb939a923781013cf72519a6ca550",
       "findings": [],
       "history": [
         {
@@ -4377,12 +4451,22 @@
             "Key entry points",
             "Purpose"
           ]
+        },
+        {
+          "commit": "d1e824eabb0e",
+          "line_delta": 7,
+          "sections_changed": [
+            "(intro)",
+            "Architecture",
+            "Dependencies",
+            "Purpose"
+          ]
         }
       ],
       "kind": "module",
-      "mode": "full",
+      "mode": "revise",
       "name": "src/isidore/llm.py",
-      "quarantined": false
+      "quarantined": true
     },
     "src-isidore-pcp_py.md": {
       "citations": {
@@ -4518,21 +4602,23 @@
     "src-isidore-pipeline_py.md": {
       "citations": {
         "src/isidore/pipeline.py:1": "fdfb1e2612db:dccd940a0f97",
-        "src/isidore/pipeline.py:155": "d17d88ada49d:fe6941e8864d",
+        "src/isidore/pipeline.py:158": "9cc0cd08213c:4abff6a25471",
         "src/isidore/pipeline.py:159": "beb13569bc7f:47817a0a6077",
+        "src/isidore/pipeline.py:162": "25cfd7732244:9c08404ebf65",
         "src/isidore/pipeline.py:171": "cf23d6f509bd:6e16af43374c",
-        "src/isidore/pipeline.py:177": "f51aac6be61e:f45f5245fe7f",
-        "src/isidore/pipeline.py:184": "",
-        "src/isidore/pipeline.py:186": "2db4410ad78b:f0c6c50ed561",
-        "src/isidore/pipeline.py:188": "6ec8b6a75a11:60acf7befe1a",
-        "src/isidore/pipeline.py:190": "bb804e5ef0df:50f6fb9e9bc4",
-        "src/isidore/pipeline.py:196": "95f554309744:3319662a7a35",
-        "src/isidore/pipeline.py:206": "26cc4c7d4a11:139f523e5811",
-        "src/isidore/pipeline.py:218": "89cdcc463274:85f350979fac",
-        "src/isidore/pipeline.py:226": "4e17a11502c0:c4762e57a622",
-        "src/isidore/pipeline.py:247": "2b3da7d51949:5dac3ee6a72f",
-        "src/isidore/pipeline.py:264": "9df596353800:f031648033ba",
-        "src/isidore/pipeline.py:271": "a578ae99fbf3:39de4826fe9b",
+        "src/isidore/pipeline.py:180": "cb60038adf8d:cf2fe6250f78",
+        "src/isidore/pipeline.py:183": "095ae57f5c95:3ce326620cc5",
+        "src/isidore/pipeline.py:190": "c56ae081cab6:a1028f764bc5",
+        "src/isidore/pipeline.py:192": "0f569852605a:e96ce45656a2",
+        "src/isidore/pipeline.py:194": "a927ebd3668f:4d7fdbd81a42",
+        "src/isidore/pipeline.py:196": "8fc7a044fd25:2def067bef6c",
+        "src/isidore/pipeline.py:199": "95f554309744:3319662a7a35",
+        "src/isidore/pipeline.py:213": "676f19c712a7:a368f84cddd0",
+        "src/isidore/pipeline.py:223": "4ac984d7f329:90adb28b2681",
+        "src/isidore/pipeline.py:229": "4e17a11502c0:c4762e57a622",
+        "src/isidore/pipeline.py:250": "2b3da7d51949:5dac3ee6a72f",
+        "src/isidore/pipeline.py:267": "9df596353800:f031648033ba",
+        "src/isidore/pipeline.py:274": "a578ae99fbf3:39de4826fe9b",
         "src/isidore/pipeline.py:3": "cb5281a88234:906171e70802",
         "src/isidore/pipeline.py:7": "92d4bd70fa5c:16e719e7b066"
       },
@@ -4547,7 +4633,7 @@
         },
         {
           "ehash": "e21f9153ca2b",
-          "evidence": "src/isidore/pipeline.py:197",
+          "evidence": "src/isidore/pipeline.py:200",
           "id": "c-6902494e",
           "predicate": "signature:assert_may_send_source;what",
           "statement": "assert_may_send_source takes the description of what would be sent as its parameter",
@@ -4563,7 +4649,7 @@
         },
         {
           "ehash": "3ef98f684774",
-          "evidence": "src/isidore/pipeline.py:211",
+          "evidence": "src/isidore/pipeline.py:214",
           "id": "c-bab550d7",
           "predicate": "",
           "statement": "an undeclared destination raises instead of sending",
@@ -4571,7 +4657,7 @@
         },
         {
           "ehash": "d7dc08c97b00",
-          "evidence": "src/isidore/pipeline.py:221",
+          "evidence": "src/isidore/pipeline.py:224",
           "id": "c-0a32d518",
           "predicate": "",
           "statement": "a destination the operator declared is permitted, and returns a line to record",
@@ -4579,7 +4665,7 @@
         },
         {
           "ehash": "69ed233bf956",
-          "evidence": "src/isidore/pipeline.py:268",
+          "evidence": "src/isidore/pipeline.py:271",
           "id": "c-423b7283",
           "predicate": "value:MAX_CERT_VIOLATIONS;500",
           "statement": "the certificate violation cap is a constant in code",
@@ -4587,7 +4673,7 @@
         },
         {
           "ehash": "91c2ea334a3a",
-          "evidence": "src/isidore/pipeline.py:272",
+          "evidence": "src/isidore/pipeline.py:275",
           "id": "c-23b1a2ee",
           "predicate": "defines:src/isidore/pipeline.py;degenerate_certificate",
           "statement": "degenerate_certificate reports why a runaway certificate must not be written",
@@ -4595,7 +4681,7 @@
         },
         {
           "ehash": "3a82377a0973",
-          "evidence": "src/isidore/pipeline.py:185",
+          "evidence": "src/isidore/pipeline.py:188",
           "id": "c-7c68a00e",
           "predicate": "env:ISIDORE_BASE_URL",
           "statement": "source_destination reads ISIDORE_BASE_URL from the environment",
@@ -4603,7 +4689,7 @@
         },
         {
           "ehash": "36adfd434097",
-          "evidence": "src/isidore/pipeline.py:267",
+          "evidence": "src/isidore/pipeline.py:270",
           "id": "c-fa851cb2",
           "predicate": "value:MAX_CERT_VIOLATIONS;500",
           "statement": "degenerate_certificate caps violations at MAX_CERT_VIOLATIONS=500",
@@ -4619,7 +4705,7 @@
         },
         {
           "ehash": "3484bb756226",
-          "evidence": "src/isidore/pipeline.py:L237",
+          "evidence": "src/isidore/pipeline.py:240",
           "id": "c-84950963",
           "predicate": "",
           "statement": "PageSpec has tested_by field listing test modules",
@@ -4627,7 +4713,7 @@
         },
         {
           "ehash": "834ea10fb349",
-          "evidence": "src/isidore/pipeline.py:L248",
+          "evidence": "src/isidore/pipeline.py:251",
           "id": "c-80ebdd70",
           "predicate": "signature:module_dep_edges;nodes;links;module_depth",
           "statement": "module_dep_edges accepts module_depth parameter",
@@ -4635,7 +4721,7 @@
         },
         {
           "ehash": "36adfd434097",
-          "evidence": "src/isidore/pipeline.py:L267",
+          "evidence": "src/isidore/pipeline.py:270",
           "id": "c-310c6c7a",
           "predicate": "value:MAX_CERT_VIOLATIONS;500",
           "statement": "MAX_CERT_VIOLATIONS caps certificate violations at 500",
@@ -4643,25 +4729,57 @@
         },
         {
           "ehash": "69ed233bf956",
-          "evidence": "src/isidore/pipeline.py:L268",
+          "evidence": "src/isidore/pipeline.py:271",
           "id": "c-be6d0ad8",
           "predicate": "value:MAX_CERT_MARKS;500",
           "statement": "MAX_CERT_MARKS caps certificate marks at 500",
           "verdict": "TRUE"
+        },
+        {
+          "ehash": "9f5739b5ae85",
+          "evidence": "src/isidore/pipeline.py:182",
+          "id": "c-94ae49f8",
+          "predicate": "",
+          "statement": "source_destination classifies the native Anthropic provider as trusted, sending to api.anthropic.com",
+          "verdict": "UNDECIDABLE"
+        },
+        {
+          "ehash": "cf2fe6250f78",
+          "evidence": "src/isidore/pipeline.py:180",
+          "id": "c-5139576e",
+          "predicate": "env:ISIDORE_PROVIDER",
+          "statement": "source_destination reads the ISIDORE_PROVIDER environment variable",
+          "verdict": "TRUE"
+        },
+        {
+          "ehash": "9c08404ebf65",
+          "evidence": "src/isidore/pipeline.py:162",
+          "id": "c-1aa834a5",
+          "predicate": "",
+          "statement": "TRUSTED_HOSTS contains api.anthropic.com",
+          "verdict": "UNDECIDABLE"
+        },
+        {
+          "ehash": "3ef98f684774",
+          "evidence": "src/isidore/pipeline.py:214",
+          "id": "c-8fc04cea",
+          "predicate": "",
+          "statement": "assert_may_send_source raises GenerationError for an undeclared destination",
+          "verdict": "UNDECIDABLE"
         }
       ],
-      "compiled_at": "2026-09-29T10:35:06Z",
-      "context_hash": "388f5c0eeb91c381e434366bdc83d1e22626ee817f63343e2b985db286c4453f",
+      "compiled_at": "2026-12-12T17:39:17Z",
+      "context_hash": "8658d700a5dea0dde1462c9d9d59cac776584312002befaa3c747c8584fde739",
       "facts": {
         "deps_in": [
           "tests/test_claims.py",
           "tests/test_export.py",
           "tests/test_impact.py",
           "tests/test_incremental.py",
+          "tests/test_llm_anthropic.py",
           "tests/test_pcp_pipeline.py",
           "tests/test_pipeline.py",
-          "tests/test_pyramid.py",
-          "tests/test_qa.py"
+          "tests/test_pyramid.py"
         ],
         "deps_out": [
           "src/isidore/changeset.py",
@@ -4676,11 +4794,11 @@
         "docs": {},
         "excerpts": {
           "src/isidore/pipeline.py::PageSpec": "c7e5e16cdf0bb94e",
-          "src/isidore/pipeline.py::assert_may_send_source()": "8c36c80f13eaeee7",
+          "src/isidore/pipeline.py::assert_may_send_source()": "e004cf27c4d301a5",
           "src/isidore/pipeline.py::degenerate_certificate()": "b17008fae4eeaa1c",
           "src/isidore/pipeline.py::module_dep_edges()": "6284dae95da448fc",
           "src/isidore/pipeline.py::pipeline.py": "79b65b8538797862",
-          "src/isidore/pipeline.py::source_destination()": "cab08d87abf74dca"
+          "src/isidore/pipeline.py::source_destination()": "1b71923d0c696f3b"
         },
         "files": 1,
         "kind": "module",
@@ -4691,6 +4809,7 @@
           "tests/test_export.py",
           "tests/test_impact.py",
           "tests/test_incremental.py",
+          "tests/test_llm_anthropic.py",
           "tests/test_pcp_pipeline.py",
           "tests/test_pipeline.py",
           "tests/test_pyramid.py",
@@ -4704,7 +4823,7 @@
           "tests/test_wiki_not_input.py"
         ]
       },
-      "facts_fp": "e2fe5d9951796791fa5765c5b8c572adf2f64283cceec51e3a8b073caa0d7c72",
+      "facts_fp": "4bdb1f5f837788d37f28ef5a111c1cdc0fe39fa5281a4fe344d2a5f008ae9cc0",
       "findings": [],
       "history": [
         {
@@ -4720,6 +4839,13 @@
           "line_delta": 2,
           "sections_changed": [
             "Key entry points"
+          ]
+        },
+        {
+          "commit": "d1e824eabb0e",
+          "line_delta": -4,
+          "sections_changed": [
+            "Architecture"
           ]
         }
       ],

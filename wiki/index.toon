@@ -1,4 +1,4 @@
-# isidore wiki index · commit c30c908e37f3f8416b3f00858c4456a42248ecc3
+# isidore wiki index · commit d1e824eabb0edbbb9ed63cbf794b1b4ec5f229b9
 # same catalog as quickstart.md, in TOON tables (cheap for agents to load)
 modules[30]{module,files,symbols,page}:
   src/isidore/connectors,9,67,src-isidore-connectors.md
@@ -22,12 +22,12 @@ modules[30]{module,files,symbols,page}:
   src/isidore/connect.py,1,9,src-isidore-connect_py.md
   src/isidore/handoff.py,1,9,src-isidore-handoff_py.md
   src/isidore/home.py,1,9,src-isidore-home_py.md
+  src/isidore/llm.py,1,9,src-isidore-llm_py.md
   src/isidore/recertify.py,1,9,src-isidore-recertify_py.md
   src/isidore/changeset.py,1,8,src-isidore-changeset_py.md
   src/isidore/detectors.py,1,7,src-isidore-detectors_py.md
   src/isidore/export.py,1,6,src-isidore-export_py.md
   src/isidore/journal.py,1,6,src-isidore-journal_py.md
-  src/isidore/llm.py,1,6,src-isidore-llm_py.md
   src/isidore/plain.py,1,6,src-isidore-plain_py.md
   src/isidore/impact.py,1,5,src-isidore-impact_py.md
   src/isidore/toon.py,1,5,src-isidore-toon_py.md
@@ -58,11 +58,11 @@ hot_symbols[178]{module,symbol,file,line,degree}:
   src/isidore/pyramid.py,_seed_subsystems(),src/isidore/pyramid.py,102-L125,0
   src/isidore/pyramid.py,_norm(),src/isidore/pyramid.py,128-L129,0
   src/isidore/pipeline.py,pipeline.py,src/isidore/pipeline.py,1,40
-  src/isidore/pipeline.py,source_destination(),src/isidore/pipeline.py,171-L193,0
-  src/isidore/pipeline.py,assert_may_send_source(),src/isidore/pipeline.py,196-L222,0
-  src/isidore/pipeline.py,PageSpec,src/isidore/pipeline.py,226-L242,0
-  src/isidore/pipeline.py,module_dep_edges(),src/isidore/pipeline.py,247-L261,0
-  src/isidore/pipeline.py,degenerate_certificate(),src/isidore/pipeline.py,271-L279,0
+  src/isidore/pipeline.py,source_destination(),src/isidore/pipeline.py,171-L196,0
+  src/isidore/pipeline.py,assert_may_send_source(),src/isidore/pipeline.py,199-L225,0
+  src/isidore/pipeline.py,PageSpec,src/isidore/pipeline.py,229-L245,0
+  src/isidore/pipeline.py,module_dep_edges(),src/isidore/pipeline.py,250-L264,0
+  src/isidore/pipeline.py,degenerate_certificate(),src/isidore/pipeline.py,274-L282,0
   src/isidore/pcp.py,pcp.py,src/isidore/pcp.py,1,25
   src/isidore/pcp.py,Predicate,src/isidore/pcp.py,76-L82,0
   src/isidore/pcp.py,parse_predicate(),src/isidore/pcp.py,85-L100,0
@@ -159,6 +159,12 @@ hot_symbols[178]{module,symbol,file,line,degree}:
   src/isidore/home.py,raw_dir(),src/isidore/home.py,24-L25,0
   src/isidore/home.py,config_path(),src/isidore/home.py,28-L29,0
   src/isidore/home.py,state_path(),src/isidore/home.py,32-L33,0
+  src/isidore/llm.py,llm.py,src/isidore/llm.py,1,8
+  src/isidore/llm.py,GenerationError,src/isidore/llm.py,38-L39,0
+  src/isidore/llm.py,build_request(),src/isidore/llm.py,42-L54,0
+  src/isidore/llm.py,generate(),src/isidore/llm.py,57-L69,0
+  src/isidore/llm.py,generate_via_cli(),src/isidore/llm.py,76-L117,0
+  src/isidore/llm.py,anthropic_client(),src/isidore/llm.py,130-L146,0
   src/isidore/recertify.py,recertify.py,src/isidore/recertify.py,1,13
   src/isidore/recertify.py,PageRecert,src/isidore/recertify.py,47-L55,0
   src/isidore/recertify.py,RecertifyResult,src/isidore/recertify.py,59-L65,0
@@ -189,12 +195,6 @@ hot_symbols[178]{module,symbol,file,line,degree}:
   src/isidore/journal.py,section_diff(),src/isidore/journal.py,40-L48,0
   src/isidore/journal.py,record_page_change(),src/isidore/journal.py,51-L58,0
   src/isidore/journal.py,render_stats(),src/isidore/journal.py,61-L87,0
-  src/isidore/llm.py,llm.py,src/isidore/llm.py,1,5
-  src/isidore/llm.py,GenerationError,src/isidore/llm.py,30-L31,0
-  src/isidore/llm.py,build_request(),src/isidore/llm.py,34-L46,0
-  src/isidore/llm.py,generate(),src/isidore/llm.py,49-L61,0
-  src/isidore/llm.py,generate_via_cli(),src/isidore/llm.py,68-L109,0
-  src/isidore/llm.py,default_generator(),src/isidore/llm.py,112-L134,0
   src/isidore/plain.py,plain.py,src/isidore/plain.py,1,5
   src/isidore/plain.py,PlainRule,src/isidore/plain.py,66-L71,0
   src/isidore/plain.py,_vocabulary(),src/isidore/plain.py,74-L75,0

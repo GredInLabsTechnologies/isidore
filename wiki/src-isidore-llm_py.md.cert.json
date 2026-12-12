@@ -4,7 +4,7 @@
     {
       "detail": "no predicate (existence-anchored only)",
       "ehash": "e8fa6e2b3295",
-      "evidence": "src/isidore/llm.py:L94",
+      "evidence": "src/isidore/llm.py:102",
       "id": "c-80f4427b",
       "oracle": "none",
       "predicate": "",
@@ -12,29 +12,9 @@
       "verdict": "UNDECIDABLE"
     },
     {
-      "detail": "ISIDORE_PROVIDER read in src/isidore/llm.py",
-      "ehash": "3ce326620cc5",
-      "evidence": "src/isidore/llm.py:L115",
-      "id": "c-8a8016d0",
-      "oracle": "grep",
-      "predicate": "env:ISIDORE_PROVIDER",
-      "statement": "default_generator reads ISIDORE_PROVIDER to choose path",
-      "verdict": "TRUE"
-    },
-    {
-      "detail": "ISIDORE_MODEL read in src/isidore/llm.py",
-      "ehash": "afffd9520523",
-      "evidence": "src/isidore/llm.py:L114",
-      "id": "c-54b584c1",
-      "oracle": "grep",
-      "predicate": "env:ISIDORE_MODEL",
-      "statement": "default_generator reads ISIDORE_MODEL",
-      "verdict": "TRUE"
-    },
-    {
       "detail": "DEFAULT_BASE_URL == http://localhost:11434/v1",
       "ehash": "9dc7382f57c6",
-      "evidence": "src/isidore/llm.py:L26",
+      "evidence": "src/isidore/llm.py:34",
       "id": "c-23604b90",
       "oracle": "ast",
       "predicate": "value:DEFAULT_BASE_URL;http://localhost:11434/v1",
@@ -44,15 +24,65 @@
     {
       "detail": "generate_via_cli calls which",
       "ehash": "90da158facd0",
-      "evidence": "src/isidore/llm.py:L87",
+      "evidence": "src/isidore/llm.py:95",
       "id": "c-22bc1925",
       "oracle": "ast",
       "predicate": "calls:generate_via_cli;which",
       "statement": "generate_via_cli uses shutil.which to resolve CLI on Windows",
       "verdict": "TRUE"
+    },
+    {
+      "detail": "no predicate (existence-anchored only)",
+      "ehash": "eee2f4718725",
+      "evidence": "src/isidore/llm.py:134",
+      "id": "c-8ba197be",
+      "oracle": "none",
+      "predicate": "",
+      "statement": "anthropic_client imports the optional anthropic SDK lazily inside the function",
+      "verdict": "UNDECIDABLE"
+    },
+    {
+      "detail": "ANTHROPIC_DEFAULT_MODEL == claude-opus-5-5",
+      "ehash": "f66e7512e39d",
+      "evidence": "src/isidore/llm.py:121",
+      "id": "c-465a6289",
+      "oracle": "ast",
+      "predicate": "value:ANTHROPIC_DEFAULT_MODEL;claude-opus-5-5",
+      "statement": "The default Anthropic model is claude-opus-5-5",
+      "verdict": "TRUE"
+    },
+    {
+      "detail": "ANTHROPIC_MAX_TOKENS == 16000",
+      "ehash": "3622f30250da",
+      "evidence": "src/isidore/llm.py:122",
+      "id": "c-d872d3da",
+      "oracle": "ast",
+      "predicate": "value:ANTHROPIC_MAX_TOKENS;16000",
+      "statement": "Anthropic max tokens is 16000",
+      "verdict": "TRUE"
+    },
+    {
+      "detail": "ISIDORE_ANTHROPIC_KEY_FILE read in src/isidore/llm.py",
+      "ehash": "bca259ddcf2b",
+      "evidence": "src/isidore/llm.py:138",
+      "id": "c-3a22d9f1",
+      "oracle": "grep",
+      "predicate": "env:ISIDORE_ANTHROPIC_KEY_FILE",
+      "statement": "The Anthropic client reads the key file path from ISIDORE_ANTHROPIC_KEY_FILE",
+      "verdict": "TRUE"
+    },
+    {
+      "detail": "ISIDORE_ANTHROPIC_WORKSPACE read in src/isidore/llm.py",
+      "ehash": "c6becd54ff4c",
+      "evidence": "src/isidore/llm.py:142",
+      "id": "c-b34646ac",
+      "oracle": "grep",
+      "predicate": "env:ISIDORE_ANTHROPIC_WORKSPACE",
+      "statement": "The workspace id is read from ISIDORE_ANTHROPIC_WORKSPACE",
+      "verdict": "TRUE"
     }
   ],
-  "graph_commit": "25e46585ff277fe8131d8f77e7c61ee993b21869",
+  "graph_commit": "d1e824eabb0edbbb9ed63cbf794b1b4ec5f229b9",
   "marks": [
     {
       "disposition": "",
@@ -61,15 +91,45 @@
       "line": 1,
       "reason": "reachable from auth/secret surface: src/isidore/detectors.py",
       "severity": "info"
+    },
+    {
+      "disposition": "",
+      "family": "entropy",
+      "file": "src/isidore/llm.py",
+      "line": 138,
+      "reason": "high-entropy literal (>=24 chars, >=3.5 bits/char)",
+      "severity": "danger"
+    },
+    {
+      "disposition": "",
+      "family": "entropy",
+      "file": "src/isidore/llm.py",
+      "line": 142,
+      "reason": "high-entropy literal (>=24 chars, >=3.5 bits/char)",
+      "severity": "danger"
+    },
+    {
+      "disposition": "",
+      "family": "entropy",
+      "file": "src/isidore/llm.py",
+      "line": 153,
+      "reason": "high-entropy literal (>=24 chars, >=3.5 bits/char)",
+      "severity": "danger"
     }
   ],
   "mass": {
-    "gray": 31,
-    "green": 14,
+    "gray": 28,
+    "green": 30,
     "yellow": 0
   },
   "page": "src-isidore-llm_py.md",
-  "prose_sha256": "ce78567e625edb6475140ea22557e8741993cf38d6f4ee35fc5b5fd9fb6bb633",
+  "prose_sha256": "7e60ba8c7455e36a4cd71049e1edd74ed34c2b604320ce56218306ca95a6513d",
   "version": "pcp-1",
-  "violations": []
+  "violations": [
+    {
+      "detail": "Security-relevant mark (entropy) at src/isidore/llm.py:153 has no covering claim.",
+      "kind": "mark-uncovered",
+      "where": "src/isidore/llm.py:153"
+    }
+  ]
 }
